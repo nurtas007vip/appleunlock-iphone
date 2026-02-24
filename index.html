@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppleUnlock iPhone | Разблокировка Apple ID и iCloud в Казахстане</title>
+    <meta name="description" content="Официальная разблокировка Apple ID и iCloud в Казахстане. Восстановление доступа к iPhone после мошенников. Работаем через Apple Support.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #000; color: #fff; overflow-x: hidden; }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        
+        .gradient-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2;
+            background: radial-gradient(ellipse at top, #0f172a 0%, #000 50%, #020617 100%);
+        }
+        
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3;
+            animation: float 25s infinite ease-in-out;
+        }
+        .orb-1 { width: 500px; height: 500px; background: #3b82f6; top: -10%; left: -10%; animation-delay: 0s; }
+        .orb-2 { width: 400px; height: 400px; background: #8b5cf6; top: 40%; right: -10%; animation-delay: -8s; }
+        .orb-3 { width: 350px; height: 350px; background: #06b6d4; bottom: -10%; left: 20%; animation-delay: -16s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+        
+        .noise {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.03; z-index: -1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.15);
+        }
+        
+        .glow-text { text-shadow: 0 0 40px rgba(59, 130, 246, 0.3); }
+        
+        .glow-button {
+            position: relative; overflow: hidden; transition: all 0.3s;
+        }
+        .glow-button::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        .glow-button:hover::before { left: 100%; }
+        .glow-button:hover {
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.4);
+            transform: scale(1.02);
+        }
+        
+        .iphone-mockup {
+            position: relative; width: 280px; height: 560px; background: #1a1a1a; border-radius: 45px;
+            border: 6px solid #2d2d2d; box-shadow: 0 0 0 2px #404040, 0 30px 60px -15px rgba(0,0,0,0.8), inset 0 0 30px rgba(0,0,0,0.5);
+            overflow: hidden; transform: perspective(1000px) rotateY(-20deg) rotateX(5deg);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .iphone-mockup:hover { transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.05); }
+        
+        .iphone-screen {
+            width: 100%; height: 100%; background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        
+        .lock-icon { font-size: 50px; margin-bottom: 20px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.1); } }
+        
+        .unlock-animation {
+            position: absolute; width: 100%; height: 100%; background: linear-gradient(180deg, #059669 0%, #047857 100%);
+            opacity: 0; display: flex; align-items: center; justify-content: center; transition: opacity 1s ease;
+        }
+        .iphone-mockup.unlocked .unlock-animation { opacity: 1; }
+        .iphone-mockup.unlocked .lock-screen { opacity: 0; }
+        
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+            background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 50px; font-size: 13px; color: #22c55e; font-weight: 600;
+        }
+        .status-badge::before {
+            content: ''; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: blink 2s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; box-shadow: 0 0 10px #22c55e; } 50% { opacity: 0.4; } }
+        
+        .timeline-line { position: absolute; left: 28px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%); }
+        
+        .step-number {
+            width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 22px;
+            position: relative; z-index: 10; box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+        }
+        
+        .payment-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s;
+        }
+        .payment-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.3); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        
+        .reveal { opacity: 0; transform: translateY(40px); }
+        
+        .input-field {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); transition: all 0.3s;
+        }
+        .input-field:focus {
+            background: rgba(255,255,255,0.08); border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); outline: none;
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+        
+        .kz-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; font-size: 12px; }
+        .kz-badge::before { content: '🇰🇿'; }
+    </style>
+</head>
+<body>
+
+    <div class="gradient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="noise"></div>
+
+    <nav class="fixed top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-xl tracking-tight">appleunlock-iphone<span class="text-blue-400">.kz</span></span>
+                    <div class="kz-badge mt-0.5">Казахстан</div>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#process" class="hover:text-white transition-colors">Процесс</a>
+                <a href="#price" class="hover:text-white transition-colors">Цены</a>
+                <a href="#payment" class="hover:text-white transition-colors">Оплата</a>
+                <a href="#contact" class="hover:text-white transition-colors">Контакты</a>
+            </div>
+            <a href="https://wa.me/77762516699" target="_blank" class="glow-button bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                WhatsApp
+            </a>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-blue-300 border border-blue-500/20">
+                    <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                    Официальное восстановление через Apple Support
+                </div>
+                
+                <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight glow-text">
+                    Разблокировка <br/>
+                    <span class="text-gradient">Apple ID</span><br/>
+                    в Казахстане
+                </h1>
+                
+                <p class="text-xl text-gray-400 max-w-lg leading-relaxed">
+                    Восстановление доступа к заблокированным iPhone и iPad после мошенников. 
+                    Работаем официально, легально и быстро по всему Казахстану.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://wa.me/77762516699" target="_blank" class="glow-button bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-full font-semibold text-lg flex items-center gap-3 shadow-lg shadow-blue-500/25">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        Написать в WhatsApp
+                    </a>
+                    <button onclick="document.getElementById('price').scrollIntoView({behavior: 'smooth'})" class="glass hover:bg-white/10 text-white px-8 py-4 rounded-full font-semibold text-lg transition-all border border-white/20">
+                        Узнать цену
+                    </button>
+                </div>
+                
+                <div class="flex items-center gap-8 text-sm text-gray-500">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>Гарантия результата</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span>1-6 часов</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span>Безопасно</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center items-center reveal">
+                <div class="iphone-mockup" id="demoPhone">
+                    <div class="iphone-screen lock-screen">
+                        <div class="lock-icon">🔒</div>
+                        <div class="text-white text-xl font-semibold mb-2">iPhone Заблокирован</div>
+                        <div class="text-gray-400 text-sm text-center px-6 mb-6">Активационная блокировка включена</div>
+                        <div class="w-14 h-14 rounded-full border-2 border-white/20 flex items-center justify-center">
+                            <svg class="w-7 h-7 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <div class="mt-8 text-xs text-gray-500">Свяжитесь с нами для разблокировки</div>
+                    </div>
+                    <div class="unlock-animation">
+                        <div class="text-center">
+                            <div class="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div class="text-white text-2xl font-bold mb-2">Разблокировано</div>
+                            <div class="text-white/80 text-sm">appleunlock-iphone.kz</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute -top-6 -right-4 glass px-4 py-3 rounded-2xl border border-green-500/20 animate-bounce" style="animation-duration: 4s;">
+                    <div class="status-badge">Онлайн-поддержка 24/7</div>
+                </div>
+                
+                <div class="absolute bottom-24 -left-8 glass p-4 rounded-2xl border border-blue-500/20 max-w-[220px]" style="animation: float 8s infinite;">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-sm font-bold text-white">АС</div>
+                        <div>
+                            <div class="text-sm font-semibold text-white">Алексей</div>
+                            <div class="text-xs text-gray-400">Алматы, 2 мин назад</div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-300 leading-relaxed">"iPhone 13 Pro разблокировали за 3 часа. Спасибо!" ⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-8 text-center reveal"><div class="text-4xl font-bold text-gradient mb-2">500+</div><div class="text-gray-400 text-sm">Устройств разблокировано</div></div>
+                <div class="glass-card rounded-2xl p-8 text-center reveal"><div class="text-4xl font-bold text-gradient mb-2">98%</div><div class="text-gray-400 text-sm">Успешных случаев</div></div>
+                <div class="glass-card rounded-2xl p-8 text-center reveal"><div class="text-4xl font-bold text-gradient mb-2">3 часа</div><div class="text-gray-400 text-sm">Среднее время работы</div></div>
+                <div class="glass-card rounded-2xl p-8 text-center reveal"><div class="text-4xl font-bold text-gradient mb-2">24/7</div><div class="text-gray-400 text-sm">Поддержка по всему KZ</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-24 relative">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Как мы <span class="text-gradient">работаем</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Прозрачный процесс восстановления доступа к вашему устройству Apple</p>
+            </div>
+            
+            <div class="relative space-y-12">
+                <div class="timeline-line"></div>
+                
+                <div class="relative flex gap-8 items-start reveal">
+                    <div class="step-number">1</div>
+                    <div class="flex-1 glass-card rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-blue-400">Отправка данных</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">Вы отправляете IMEI устройства, описание ситуации и скриншоты переписки с мошенниками через WhatsApp.</p>
+                        <div class="flex gap-3 flex-wrap">
+                            <span class="px-4 py-2 rounded-full bg-white/5 text-sm text-gray-300 border border-white/10 flex items-center gap-2"><svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>IMEI номер</span>
+                            <span class="px-4 py-2 rounded-full bg-white/5 text-sm text-gray-300 border border-white/10 flex items-center gap-2"><svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>Описание случая</span>
+                            <span class="px-4 py-2 rounded-full bg-white/5 text-sm text-gray-300 border border-white/10 flex items-center gap-2"><svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Скриншоты</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative flex gap-8 items-start reveal">
+                    <div class="step-number">2</div>
+                    <div class="flex-1 glass-card rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-purple-400">Проверка (1-6 часов)</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">Анализируем возможность разблокировки через базы Apple. Проверяем статус устройства (не краденое ли). Определяем точную стоимость и сроки.</p>
+                        <div class="glass inline-flex items-center gap-3 px-5 py-3 rounded-xl text-sm border border-yellow-500/20 bg-yellow-500/5">
+                            <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span class="text-gray-300">Обычно ответ в течение 1-3 часов</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative flex gap-8 items-start reveal">
+                    <div class="step-number">3</div>
+                    <div class="flex-1 glass-card rounded-2xl p-8">
+                        <h3 class="text-2xl font-bold mb-3 text-green-400">Официальная разблокировка</h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed">После оплаты инициируем процесс через официальные каналы Apple Support. Устройство полностью очищается от чужого Apple ID и привязки iCloud.</p>
+                        <div class="flex items-center gap-3 text-green-400">
+                            <div class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+                            <span class="font-semibold">Безопасно, легально, навсегда</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="price" class="py-24 relative">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="reveal">
+                    <h2 class="font-display text-4xl font-bold mb-8">Что нужно для <span class="text-gradient">разблокировки</span></h2>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg></div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">IMEI устройства</h4>
+                                <p class="text-sm text-gray-400">15-значный код. Можно найти на коробке, в настройках (если доступны) или набрав *#06# на заблокированном экране вызова.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 flex items-start gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-purple-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+                            <div>
+                                <h4 class="font-semibold text-lg mb-1">Доказательства владения</h4>
+                                <p class="text-sm text-gray-400">Чек о покупке, переписка с продавцом, банковская выписка — всё, что подтверждает законное приобретение.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="glass-card rounded-2xl p-6 border-red-500/20 bg-red-500/5">
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-red-500/20 flex items-center justify-center flex-shrink-0"><svg class="w-7 h-7 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg></div>
+                                <div>
+                                    <h4 class="font-semibold text-lg mb-2 text-red-400">Важные ограничения</h4>
+                                    <ul class="text-sm text-gray-300 space-y-1">
+                                        <li class="flex items-center gap-2"><span class="text-red-400">✕</span> Не работаем с украденными устройствами (статус Lost/Stolen)</li>
+                                        <li class="flex items-center gap-2"><span class="text-red-400">✕</span> Не обходим активный режим "Пропажи" (Lost Mode)</li>
+                                        <li class="flex items-center gap-2"><span class="text-red-400">✕</span> Только законно приобретённые устройства</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card rounded-3xl p-8 sticky top-24 reveal" id="calculator">
+                    <h3 class="text-2xl font-bold mb-2 text-center">Стоимость услуг</h3>
+                    <p class="text-gray-400 text-center text-sm mb-8">Ориентировочные цены в тенге (KZT)</p>
+                    
+                    <div class="space-y-3 mb-8">
+                        <div class="flex justify-between items-center py-4 border-b border-white/10 hover:bg-white/5 px-4 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-lg">📱</div>
+                                <div><div class="font-semibold group-hover:text-blue-400 transition-colors">iPhone 6 — 8 series</div><div class="text-xs text-gray-500">6, 6s, 7, 8, SE</div></div>
+                            </div>
+                            <span class="font-bold text-green-400">от 15 000 ₸</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center py-4 border-b border-white/10 hover:bg-white/5 px-4 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-lg">📱</div>
+                                <div><div class="font-semibold group-hover:text-blue-400 transition-colors">iPhone X — 11 series</div><div class="text-xs text-gray-500">X, XS, XR, 11, 11 Pro</div></div>
+                            </div>
+                            <span class="font-bold text-green-400">от 25 000 ₸</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center py-4 border-b border-white/10 hover:bg-white/5 px-4 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-lg">📱</div>
+                                <div><div class="font-semibold group-hover:text-blue-400 transition-colors">iPhone 12 — 13 series</div><div class="text-xs text-gray-500">12, 12 Pro, 13, 13 Pro</div></div>
+                            </div>
+                            <span class="font-bold text-green-400">от 35 000 ₸</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center py-4 border-b border-white/10 hover:bg-white/5 px-4 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-lg">📱</div>
+                                <div><div class="font-semibold group-hover:text-blue-400 transition-colors">iPhone 14 — 15 series</div><div class="text-xs text-gray-500">14, 14 Pro, 15, 15 Pro</div></div>
+                            </div>
+                            <span class="font-bold text-green-400">от 45 000 ₸</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center py-4 hover:bg-white/5 px-4 rounded-lg transition-colors cursor-pointer group">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center text-lg">💻</div>
+                                <div><div class="font-semibold group-hover:text-blue-400 transition-colors">iPad / MacBook / Watch</div><div class="text-xs text-gray-500">Все модели Apple</div></div>
+                            </div>
+                            <span class="font-bold text-blue-400">Индивидуально</span>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-xl p-5 mb-6 border border-yellow-500/20 bg-yellow-500/5">
+                        <div class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-yellow-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <p class="text-sm text-gray-300 leading-relaxed">Точная стоимость определяется после проверки IMEI. Оплата только после подтверждения возможности разблокировки.</p>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/77762516699" target="_blank" class="glow-button w-full bg-gradient-to-r from-green-600 to-green-500 text-white py-4 rounded-xl font-semibold flex items-center justify-center gap-2 text-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        Получить точный расчёт
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment" class="py-20">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold mb-3">Способы оплаты в Казахстане</h3>
+            <p class="text-gray-400 mb-10">Принимаем переводы через все major банки РК</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="payment-card rounded-2xl p-6 flex flex-col items-center gap-4 reveal group cursor-pointer">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-red-600 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform">K</div>
+                    <div><div class="font-semibold text-lg">Kaspi Bank</div><div class="text-xs text-gray-400">Перевод по номеру</div></div>
+                </div>
+                
+                <div class="payment-card rounded-2xl p-6 flex flex-col items-center gap-4 reveal group cursor-pointer">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-500 to-yellow-600 flex items-center justify-center text-black font-bold text-xl shadow-lg group-hover:scale-110 transition-transform">B</div>
+                    <div><div class="font-semibold text-lg">Bereke Bank</div><div class="text-xs text-gray-400">Мгновенный перевод</div></div>
+                </div>
+                
+                <div class="payment-card rounded-2xl p-6 flex flex-col items-center gap-4 reveal group cursor-pointer">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform">F</div>
+                    <div><div class="font-semibold text-lg">Freedom Bank</div><div class="text-xs text-gray-400">Freedom Pay</div></div>
+                </div>
+                
+                <div class="payment-card rounded-2xl p-6 flex flex-col items-center gap-4 reveal group cursor-pointer">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-red-700 flex items-center justify-center text-white font-bold text-xl shadow-lg group-hover:scale-110 transition-transform">H</div>
+                    <div><div class="font-semibold text-lg">Halyk Bank</div><div class="text-xs text-gray-400">Halyk QR</div></div>
+                </div>
+            </div>
+            
+            <div class="mt-8 glass rounded-2xl p-6 inline-flex items-center gap-4">
+                <div class="text-4xl">🇰🇿</div>
+                <div class="text-left">
+                    <div class="font-semibold text-white">Работаем по всему Казахстану</div>
+                    <div class="text-sm text-gray-400">Алматы, Астана, Шымкент, Караганда и другие города</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="glass-card rounded-3xl p-8 md:p-12 text-center reveal border border-blue-500/20">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-500/30">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                </div>
+                
+                <h2 class="font-display text-4xl font-bold mb-4">Готовы помочь прямо сейчас</h2>
+                <p class="text-gray-400 mb-8 text-lg max-w-xl mx-auto">Отправьте IMEI и описание ситуации — ответим в течение часа с точной оценкой стоимости и сроков</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+                    <a href="https://wa.me/77762516699" target="_blank" class="glow-button bg-green-600 hover:bg-green-500 text-white px-8 py-4 rounded-full font-semibold text-lg flex items-center gap-3 w-full sm:w-auto justify-center shadow-lg shadow-green-500/20">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                        +7 776 251 66 99
+                    </a>
+                    <div class="text-gray-400 text-sm">или скопируйте номер</div>
+                </div>
+                
+                <div class="glass rounded-2xl p-6 text-left max-w-2xl mx-auto border border-white/10">
+                    <h4 class="font-semibold mb-4 text-blue-400 flex items-center gap-2"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Что отправить в первом сообщении:</h4>
+                    <ul class="space-y-3 text-gray-300 text-sm">
+                        <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-xs flex-shrink-0 mt-0.5">1</span><span><strong>IMEI:</strong> 15-значный номер (Настройки → Основные → Об этом устройстве, или *#06#)</span></li>
+                        <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-xs flex-shrink-0 mt-0.5">2</span><span><strong>Модель:</strong> Например, iPhone 13 Pro 256GB Midnight</span></li>
+                        <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-xs flex-shrink-0 mt-0.5">3</span><span><strong>Ситуация:</strong> Когда и как заблокировали, есть ли чек/переписка с продавцом</span></li>
+                        <li class="flex items-start gap-3"><span class="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-xs flex-shrink-0 mt-0.5">4</span><span><strong>Фото:</strong> Скриншот экрана блокировки (если есть)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></div>
+                <div><span class="font-display font-bold text-lg">appleunlock-iphone.kz</span><div class="text-xs text-gray-500">Официальная разблокировка Apple ID</div></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-6 text-sm text-gray-500">
+                <div class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span><span>Принимаем заказы 24/7</span></div>
+                <div class="flex items-center gap-4"><a href="#" class="hover:text-white transition-colors">Политика конфиденциальности</a><span class="text-gray-700">|</span><span>© 2024</span></div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 mt-8 pt-8 border-t border-white/5">
+            <div class="text-center text-xs text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                <strong class="text-gray-400">Отказ от ответственности:</strong> Мы работаем только с законно приобретёнными устройствами. Не оказываем услуги по разблокировке краденых iPhone или устройств с активным режимом "Пропажи". Все операции проводятся через официальные каналы Apple Support. Восстановление доступа возможно только при наличии доказательств законного владения устройством.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+        
+        gsap.to(".reveal", { opacity: 1, y: 0, duration: 1, stagger: 0.15, ease: "power3.out", delay: 0.3 });
+        
+        gsap.utils.toArray(".reveal").forEach((elem, i) => {
+            if (i > 1) {
+                gsap.fromTo(elem, { opacity: 0, y: 40 }, {
+                    opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
+                    scrollTrigger: { trigger: elem, start: "top 85%", toggleActions: "play none none reverse" }
+                });
+            }
+        });
+        
+        setTimeout(() => { document.getElementById('demoPhone').classList.add('unlocked'); }, 2500);
+        
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth - 0.5;
+            const mouseY = e.clientY / window.innerHeight - 0.5;
+            gsap.to('.orb', { x: mouseX * 60, y: mouseY * 60, duration: 1.5, ease: "power2.out" });
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
